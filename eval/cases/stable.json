@@ -1,0 +1,34 @@
+[
+  {
+    "id": "stable-green",
+    "expected": "stable",
+    "outcomes": "PPPPPP",
+    "why": "nothing to report, and the tool should stay quiet about it"
+  },
+  {
+    "id": "stable-single-failure",
+    "expected": "stable",
+    "outcomes": "PPPFP",
+    "why": "one blip is a broken build, not a flaky test — flakiness means the failure comes back (min_failures)"
+  },
+  {
+    "id": "stable-fast-noise",
+    "expected": "stable",
+    "outcomes": "PPPPPP",
+    "durations": [0.05, 0.06, 0.05, 0.12, 0.13, 0.12],
+    "why": "50ms to 120ms is scheduling noise; duration drift only applies to tests that take real time"
+  },
+  {
+    "id": "stable-slow-but-consistent",
+    "expected": "stable",
+    "outcomes": "PPPPP",
+    "durations": [5.0, 5.1, 4.9, 5.0, 5.2],
+    "why": "a slow test that is always this slow is a slow test, not a degradation"
+  },
+  {
+    "id": "stable-with-skips",
+    "expected": "stable",
+    "outcomes": "SSPPPPPP",
+    "why": "skipped builds are ignored rather than counted against the sample"
+  }
+]

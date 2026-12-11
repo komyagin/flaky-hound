@@ -1,0 +1,38 @@
+[
+  {
+    "id": "unknown-first-build",
+    "expected": "unknown",
+    "outcomes": "P",
+    "why": "one observation is not a pattern; guessing here is how a tool loses trust"
+  },
+  {
+    "id": "unknown-two-builds",
+    "expected": "unknown",
+    "outcomes": "PF",
+    "why": "a single flip is exactly what a regression looks like on day one"
+  },
+  {
+    "id": "unknown-still-green",
+    "expected": "unknown",
+    "outcomes": "PPP",
+    "why": "three passes is encouraging, not proof"
+  },
+  {
+    "id": "unknown-early-failure",
+    "expected": "unknown",
+    "outcomes": "FFPF",
+    "why": "four runs is one short of the default sample and the tool says so"
+  },
+  {
+    "id": "unknown-all-skipped",
+    "expected": "unknown",
+    "outcomes": "SSSSSS",
+    "why": "six builds of nothing but skips tell us nothing about the test"
+  },
+  {
+    "id": "unknown-skips-dominant",
+    "expected": "unknown",
+    "outcomes": "SSSP",
+    "why": "skips do not fill the sample"
+  }
+]

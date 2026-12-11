@@ -1,0 +1,30 @@
+[
+  {
+    "id": "degraded-step-change",
+    "expected": "degraded",
+    "outcomes": "PPPPP",
+    "durations": [1.0, 1.2, 1.1, 3.0, 3.2],
+    "why": "still green, but three times slower since the halfway point"
+  },
+  {
+    "id": "degraded-gradual",
+    "expected": "degraded",
+    "outcomes": "PPPPPPPP",
+    "durations": [1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0],
+    "why": "a steady doubling of duration across eight builds"
+  },
+  {
+    "id": "degraded-after-skips",
+    "expected": "degraded",
+    "outcomes": "PPPPPP",
+    "durations": [1.0, 1.0, 1.0, 1.0, 2.5, 2.5],
+    "why": "the recent half is 2.5x the earlier half, above the 0.5 drift threshold"
+  },
+  {
+    "id": "degraded-slow-suite",
+    "expected": "degraded",
+    "outcomes": "PPPPPP",
+    "durations": [2.0, 2.0, 2.0, 3.2, 3.2, 3.2],
+    "why": "+60% on a suite that already takes seconds is worth a ticket"
+  }
+]

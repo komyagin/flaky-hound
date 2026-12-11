@@ -1,0 +1,26 @@
+[
+  {
+    "id": "broken-never-green",
+    "expected": "broken",
+    "outcomes": "FFFFFF",
+    "why": "never once passed: this is not flakiness, the test or the code is wrong"
+  },
+  {
+    "id": "broken-all-errors",
+    "expected": "broken",
+    "outcomes": "EEEEEE",
+    "why": "the harness itself fails every time — a setup problem, not an assertion"
+  },
+  {
+    "id": "broken-mixed",
+    "expected": "broken",
+    "outcomes": "FEFFE",
+    "why": "alternating failure kinds still add up to zero passes"
+  },
+  {
+    "id": "broken-after-errors",
+    "expected": "broken",
+    "outcomes": "EFFFF",
+    "why": "five runs, not one pass among them"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "flaky-alternating",
+    "expected": "flaky",
+    "outcomes": "PFPFPF",
+    "why": "the textbook flake: it works and it does not, with no trend either way"
+  },
+  {
+    "id": "flaky-in-pairs",
+    "expected": "flaky",
+    "outcomes": "PPFFPPFF",
+    "why": "switches in runs of two — still two states, still flaky"
+  },
+  {
+    "id": "flaky-with-errors",
+    "expected": "flaky",
+    "outcomes": "PEPFPF",
+    "why": "an error is a failure for counting purposes, so the pattern still alternates"
+  },
+  {
+    "id": "flaky-with-skips",
+    "expected": "flaky",
+    "outcomes": "PSFPFFP",
+    "why": "skips carry no information and must not dilute the pattern"
+  },
+  {
+    "id": "flaky-sparse",
+    "expected": "flaky",
+    "outcomes": "PPPFFFP",
+    "why": "it broke for three builds and recovered — a recovery rules out a regression"
+  },
+  {
+    "id": "flaky-dominates",
+    "expected": "flaky",
+    "outcomes": "PFFPFP",
+    "why": "flaky, but it fails more than it passes, which the evidence has to say out loud"
+  },
+  {
+    "id": "flaky-weekly",
+    "expected": "flaky",
+    "outcomes": "PPPPFPPPPFPPP",
+    "why": "one failure every five builds is the flake that nobody believes is a flake"
+  },
+  {
+    "id": "flaky-beats-degraded",
+    "expected": "flaky",
+    "outcomes": "PFPFPP",
+    "durations": [1.0, 1.0, 1.0, 4.0, 4.0, 4.0],
+    "why": "correctness outranks duration: a test that flips is not filed as 'got slower'"
+  },
+  {
+    "id": "flaky-lenient-thresholds",
+    "expected": "flaky",
+    "outcomes": "PF",
+    "thresholds": { "min_samples": 2, "min_switches": 1, "min_failures": 1 },
+    "why": "two builds is enough once the operator lowers the bar — the knobs are the contract"
+  }
+]

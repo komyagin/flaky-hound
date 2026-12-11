@@ -1,0 +1,38 @@
+[
+  {
+    "id": "regressed-since-deploy",
+    "expected": "regressed",
+    "outcomes": "PPFFFF",
+    "why": "green, then red and staying red: something changed, and it is worth a bisect"
+  },
+  {
+    "id": "regressed-after-a-flake",
+    "expected": "regressed",
+    "outcomes": "PFPFFF",
+    "why": "one earlier failure does not make a permanent one flaky"
+  },
+  {
+    "id": "regressed-errors-streak",
+    "expected": "regressed",
+    "outcomes": "PPEFFF",
+    "why": "errors and failures count together when the question is 'did it stop working'"
+  },
+  {
+    "id": "regressed-long-tail",
+    "expected": "regressed",
+    "outcomes": "PPPPFFFFF",
+    "why": "the longer the red tail, the less it is a flake"
+  },
+  {
+    "id": "regressed-fresh-break",
+    "expected": "regressed",
+    "outcomes": "PPPPPFFF",
+    "why": "three red builds in a row is enough to stop calling it a coincidence"
+  },
+  {
+    "id": "regressed-beats-flaky",
+    "expected": "regressed",
+    "outcomes": "PFPFFFF",
+    "why": "it switched state often before, but the last three builds are all red — a regression wins"
+  }
+]
